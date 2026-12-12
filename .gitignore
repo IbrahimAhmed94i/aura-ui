@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -15,7 +15,9 @@
 
 # next.js
 /.next/
+**/.next/
 /out/
+**/out/
 
 # production
 /build
@@ -46,3 +48,7 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+**/storybook-static/
+.lighthouseci/
+apps/web/test-results/
+apps/web/playwright-report/
