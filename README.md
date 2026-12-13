@@ -1,3 +1,5 @@
+[![CI](https://github.com/IbrahimAhmed94i/aura-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/IbrahimAhmed94i/aura-ui/actions/workflows/ci.yml)
+
 # Aura UI — Logistics Control Tower
 
 Aura UI is an enterprise-style React design system and logistics operations dashboard. It is organized as a pnpm/Turborepo monorepo with a Next.js application and a reusable component package.
