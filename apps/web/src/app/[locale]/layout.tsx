@@ -82,7 +82,7 @@ export default async function LocaleLayout({
         >
           {children}
         </Providers>
-        <footer className="w-full text-center py-6 text-sm text-slate-700 dark:text-slate-300 border-t border-slate-200 dark:border-slate-800 mt-auto">
+        <footer className="w-full text-center py-6 text-sm text-black dark:text-white border-t border-slate-200 dark:border-slate-800 mt-auto">
           {locale === 'ar' ? 'صُنع بـ ❤️ بواسطة إبراهيم أحمد إبراهيم عيسى' : 'Built with ❤️ by Ibrahim Ahmed Ibrahim Eissa'}
         </footer>
       </body>
