@@ -8,6 +8,10 @@ on:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3000
+      MOCK_API_FAILURE_RATE: "0"
+      SHIPMENT_STREAM_INTERVAL_MS: "300000"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

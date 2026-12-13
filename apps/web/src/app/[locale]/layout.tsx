@@ -10,6 +10,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Providers } from "../../components/providers";
 import { routing } from "../../i18n/routing";
+import { environment } from "../../lib/env";
 
 interface LocaleLayoutProps {
   children: ReactNode;
@@ -26,15 +27,38 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  return locale === "ar"
-    ? {
-        title: "مركز التحكم اللوجستي | Aura Ops",
-        description: "لوحة عمليات الخدمات اللوجستية العالمية.",
-      }
-    : {
-        title: "Logistics Control Tower | Aura Ops",
-        description: "Global logistics operations dashboard.",
-      };
+  const isArabic = locale === "ar";
+  const title = isArabic
+    ? "مركز التحكم اللوجستي | Aura Ops"
+    : "Logistics Control Tower | Aura Ops";
+  const description = isArabic
+    ? "لوحة عمليات الخدمات اللوجستية العالمية."
+    : "Global logistics operations dashboard.";
+  const baseUrl = environment.NEXT_PUBLIC_APP_URL.replace(/\/$/, "");
+
+  return {
+    metadataBase: new URL(baseUrl),
+    title,
+    description,
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { en: "/en", ar: "/ar" },
+    },
+    openGraph: {
+      type: "website",
+      locale: isArabic ? "ar_AR" : "en_US",
+      alternateLocale: isArabic ? ["en_US"] : ["ar_AR"],
+      url: `${baseUrl}/${locale}`,
+      siteName: "Aura Ops",
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
+    },
+  };
 }
 
 export default async function LocaleLayout({

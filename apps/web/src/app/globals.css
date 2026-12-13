@@ -39,3 +39,29 @@ body {
   background: var(--color-brand);
   box-shadow: 0 2px 8px rgb(0 0 0 / 24%);
 }
+
+.aura-map-controls {
+  position: absolute;
+  z-index: 1000;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.aura-map-controls button {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1.25rem;
+}
+
+.aura-map-controls button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}

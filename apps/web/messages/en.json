@@ -19,6 +19,9 @@
     "operationsSummary": "Operations summary",
     "networkActivity": "Network activity",
     "live": "Live",
+    "reconnecting": "Reconnecting",
+    "openNavigation": "Open navigation",
+    "closeNavigation": "Close navigation",
     "networkMap": "Global network map"
   },
   "dashboard": {
@@ -50,7 +53,9 @@
     "viewExceptions": "View exception queue",
     "exceptionQueue": "Exception queue",
     "exceptionDescription": "Review delayed shipments and customs holds.",
-    "close": "Close"
+    "close": "Close",
+    "activeNetworkCount": "{count} shipments across the network",
+    "fromLastPeriod": "{value} from last period"
   },
   "grid": {
     "shipment": "Shipment",
@@ -71,6 +76,52 @@
     "results": "results",
     "shipmentTable": "Shipment operations table"
   },
+  "workflow": {
+    "actingRole": "Acting as",
+    "viewer": "Viewer",
+    "operator": "Operator",
+    "supervisor": "Supervisor",
+    "liveShipmentUpdate": "Live update: shipment {id} to {destination} is now {status}.",
+    "lastUpdated": "Updated {time} UTC",
+    "staleData": "Could not refresh shipments. Showing the most recent data.",
+    "retry": "Retry",
+    "retryMap": "Reload map",
+    "kpiUnavailable": "Summary unavailable",
+    "mapUnavailable": "Map unavailable",
+    "mapAlternative": "Use the route list below as an accessible alternative.",
+    "exceptionQueueUnavailable": "Exception queue unavailable",
+    "gridUnavailable": "Shipment table unavailable",
+    "sectionFailure": "This section could not be displayed.",
+    "loadingSummary": "Loading operations summary",
+    "loadingMapData": "Loading map data",
+    "loadingExceptions": "Loading exception queue",
+    "loadingShipments": "Loading shipments",
+    "loadFailed": "Shipment data could not be loaded.",
+    "noExceptions": "There are no shipments requiring attention.",
+    "exceptionCount": "{count} shipments need attention",
+    "noShipmentsMatch": "No shipments match the current filters.",
+    "shipmentDetails": "Shipment details",
+    "close": "Close shipment details",
+    "eventHistory": "Event history",
+    "shipmentCreated": "Shipment record created.",
+    "statusChanged": "Status changed to {value}.",
+    "etaChanged": "Estimated arrival updated.",
+    "assigneeChanged": "Shipment reassigned.",
+    "liveUpdate": "Carrier feed reported a live status update.",
+    "system": "System",
+    "currentOperator": "Current operator",
+    "carrierFeed": "Carrier feed",
+    "resolveException": "Update shipment",
+    "status": "Status",
+    "eta": "Estimated arrival",
+    "assignee": "Assignee",
+    "viewerReadOnly": "Viewer role is read-only.",
+    "conflict": "This shipment changed elsewhere. Refresh and try again.",
+    "updateFailed": "Could not save this update. Your changes were rolled back.",
+    "updateSucceeded": "Shipment changes saved successfully.",
+    "saving": "Saving…",
+    "saveChanges": "Save changes"
+  },
   "map": {
     "title": "Global logistics map",
     "selectRoute": "Select a route or shipment to inspect its network path.",
@@ -85,6 +136,13 @@
     "cairo": "Cairo",
     "muscat": "Muscat",
     "amman": "Amman",
-    "kuwaitcity": "Kuwait City"
+    "kuwaitcity": "Kuwait City",
+    "filterHub": "Filter by hub",
+    "allHubs": "All hubs",
+    "loading": "Loading network map",
+    "mapControls": "Map controls",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetMap": "Reset map"
   }
 }

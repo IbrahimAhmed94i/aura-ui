@@ -19,6 +19,9 @@
     "operationsSummary": "ملخص العمليات",
     "networkActivity": "نشاط الشبكة",
     "live": "مباشر",
+    "reconnecting": "جارٍ إعادة الاتصال",
+    "openNavigation": "فتح قائمة التنقل",
+    "closeNavigation": "إغلاق قائمة التنقل",
     "networkMap": "خريطة الشبكة العالمية"
   },
   "dashboard": {
@@ -50,7 +53,9 @@
     "viewExceptions": "عرض قائمة الاستثناءات",
     "exceptionQueue": "قائمة الاستثناءات",
     "exceptionDescription": "راجع الشحنات المتأخرة والحجوزات الجمركية.",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "activeNetworkCount": "{count} شحنة عبر الشبكة",
+    "fromLastPeriod": "{value} مقارنة بالفترة السابقة"
   },
   "grid": {
     "shipment": "الشحنة",
@@ -71,6 +76,52 @@
     "results": "نتيجة",
     "shipmentTable": "جدول عمليات الشحن"
   },
+  "workflow": {
+    "actingRole": "الدور الحالي",
+    "viewer": "مشاهد",
+    "operator": "مشغّل",
+    "supervisor": "مشرف",
+    "liveShipmentUpdate": "تحديث مباشر: حالة الشحنة {id} إلى {destination} أصبحت {status}.",
+    "lastUpdated": "آخر تحديث {time} بالتوقيت العالمي",
+    "staleData": "تعذّر تحديث الشحنات. يتم عرض أحدث البيانات المتاحة.",
+    "retry": "إعادة المحاولة",
+    "retryMap": "إعادة تحميل الخريطة",
+    "kpiUnavailable": "الملخص غير متاح",
+    "mapUnavailable": "الخريطة غير متاحة",
+    "mapAlternative": "استخدم قائمة المسارات أدناه كبديل يسهل الوصول إليه.",
+    "exceptionQueueUnavailable": "قائمة الاستثناءات غير متاحة",
+    "gridUnavailable": "جدول الشحنات غير متاح",
+    "sectionFailure": "تعذّر عرض هذا القسم.",
+    "loadingSummary": "جارٍ تحميل ملخص العمليات",
+    "loadingMapData": "جارٍ تحميل بيانات الخريطة",
+    "loadingExceptions": "جارٍ تحميل قائمة الاستثناءات",
+    "loadingShipments": "جارٍ تحميل الشحنات",
+    "loadFailed": "تعذّر تحميل بيانات الشحنات.",
+    "noExceptions": "لا توجد شحنات تتطلب الانتباه.",
+    "exceptionCount": "{count} شحنة تتطلب الانتباه",
+    "noShipmentsMatch": "لا توجد شحنات تطابق عوامل التصفية الحالية.",
+    "shipmentDetails": "تفاصيل الشحنة",
+    "close": "إغلاق تفاصيل الشحنة",
+    "eventHistory": "سجل الأحداث",
+    "shipmentCreated": "تم إنشاء سجل الشحنة.",
+    "statusChanged": "تم تغيير الحالة إلى {value}.",
+    "etaChanged": "تم تحديث موعد الوصول المتوقع.",
+    "assigneeChanged": "تم تغيير المسؤول عن الشحنة.",
+    "liveUpdate": "أبلغت بيانات الناقل عن تحديث مباشر للحالة.",
+    "system": "النظام",
+    "currentOperator": "المشغّل الحالي",
+    "carrierFeed": "بيانات الناقل",
+    "resolveException": "تحديث الشحنة",
+    "status": "الحالة",
+    "eta": "موعد الوصول المتوقع",
+    "assignee": "المسؤول",
+    "viewerReadOnly": "صلاحية المشاهدة للقراءة فقط.",
+    "conflict": "تم تغيير هذه الشحنة في مكان آخر. حدّث البيانات ثم حاول مجددًا.",
+    "updateFailed": "تعذّر حفظ التحديث. تمت استعادة البيانات السابقة.",
+    "updateSucceeded": "تم حفظ تغييرات الشحنة بنجاح.",
+    "saving": "جارٍ الحفظ…",
+    "saveChanges": "حفظ التغييرات"
+  },
   "map": {
     "title": "خريطة الخدمات اللوجستية العالمية",
     "selectRoute": "اختر مسارًا أو شحنة لفحص مسارها الشبكي.",
@@ -85,6 +136,13 @@
     "cairo": "القاهرة",
     "muscat": "مسقط",
     "amman": "عمّان",
-    "kuwaitcity": "مدينة الكويت"
+    "kuwaitcity": "مدينة الكويت",
+    "filterHub": "التصفية حسب المركز",
+    "allHubs": "جميع المراكز",
+    "loading": "جارٍ تحميل خريطة الشبكة",
+    "mapControls": "عناصر التحكم بالخريطة",
+    "zoomIn": "تكبير",
+    "zoomOut": "تصغير",
+    "resetMap": "إعادة ضبط الخريطة"
   }
 }

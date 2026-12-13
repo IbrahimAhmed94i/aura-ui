@@ -1,9 +1,10 @@
 "use client";
 
 import { DirectionProvider } from "@radix-ui/react-direction";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
 import { ThemeProvider } from "next-themes";
-import type { ComponentProps, ReactNode } from "react";
+import { useState, type ComponentProps, type ReactNode } from "react";
 
 type IntlMessages = NonNullable<
   ComponentProps<typeof NextIntlClientProvider>["messages"]
@@ -22,10 +23,22 @@ export function Providers({
   messages,
   locale,
 }: ProvidersProps) {
+  const [queryClient] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: { refetchOnWindowFocus: false },
+          mutations: { retry: false },
+        },
+      }),
+  );
+
   return (
     <NextIntlClientProvider locale={locale} messages={messages} timeZone="UTC">
       <ThemeProvider attribute="data-theme" defaultTheme="system" enableSystem>
-        <DirectionProvider dir={direction}>{children}</DirectionProvider>
+        <QueryClientProvider client={queryClient}>
+          <DirectionProvider dir={direction}>{children}</DirectionProvider>
+        </QueryClientProvider>
       </ThemeProvider>
     </NextIntlClientProvider>
   );

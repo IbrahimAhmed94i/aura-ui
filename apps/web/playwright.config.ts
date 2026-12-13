@@ -20,5 +20,10 @@ export default defineConfig({
     url: "http://127.0.0.1:3000/en",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
+    env: {
+      MOCK_API_FAILURE_RATE: "0",
+      NEXT_PUBLIC_APP_URL: "http://127.0.0.1:3000",
+      SHIPMENT_STREAM_INTERVAL_MS: "300000",
+    },
   },
 });

@@ -5,17 +5,22 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { LogisticsMapProps } from "./logistics-map";
 
+function MapLoading() {
+  const t = useTranslations("map");
+  return (
+    <div
+      className="h-[440px] animate-pulse rounded-xl border border-line bg-canvas"
+      role="status"
+      aria-label={t("loading")}
+    />
+  );
+}
+
 const InteractiveMap = dynamic<LogisticsMapProps>(
   () => import("./logistics-map").then((module) => module.LogisticsMap),
   {
     ssr: false,
-    loading: () => (
-      <div
-        className="h-[440px] animate-pulse rounded-xl border border-line bg-canvas"
-        role="status"
-        aria-label="Loading network map"
-      />
-    ),
+    loading: () => <MapLoading />,
   },
 );
 
@@ -23,20 +28,50 @@ export function LogisticsMapLoader(props: LogisticsMapProps) {
   const t = useTranslations("map");
   const statusLabel = useTranslations("grid");
   const [isMapOpen, setIsMapOpen] = useState(false);
+  const mapShipments = useMemo(
+    () =>
+      props.shipments.filter(
+        (shipment) =>
+          !props.selectedHub ||
+          shipment.origin === props.selectedHub ||
+          shipment.destination === props.selectedHub,
+      ),
+    [props.selectedHub, props.shipments],
+  );
   const routes = useMemo(
-    () => [...new Map(props.shipments.slice(0, 220).map((shipment) => [shipment.route, shipment])).values()],
-    [props.shipments],
+    () =>
+      [
+        ...new Map(
+          mapShipments
+            .slice(0, 220)
+            .map((shipment) => [shipment.route, shipment]),
+        ).values(),
+      ],
+    [mapShipments],
   );
 
   return (
     <div>
+      <label className="mb-3 block text-sm font-medium text-ink">
+        {t("filterHub")}
+        <select
+          value={props.selectedHub ?? "all"}
+          onChange={(event) => props.onHubChange(event.currentTarget.value === "all" ? null : event.currentTarget.value)}
+          className="ms-2 min-h-11 rounded-lg border border-line bg-surface px-3 text-ink"
+        >
+          <option value="all">{t("allHubs")}</option>
+          {["Dubai", "Riyadh", "Jeddah", "Doha", "Cairo", "Muscat", "Amman", "Kuwait City"].map((hub) => (
+            <option key={hub} value={hub}>{t(hub.toLocaleLowerCase().replaceAll(" ", ""))}</option>
+          ))}
+        </select>
+      </label>
       {isMapOpen ? (
-        <InteractiveMap {...props} />
+        <InteractiveMap {...props} shipments={mapShipments} />
       ) : (
         <button
           type="button"
           onClick={() => setIsMapOpen(true)}
-          className="grid h-[440px] w-full place-items-center rounded-xl border border-dashed border-line bg-canvas text-center hover:bg-surface"
+          className="grid min-h-[440px] w-full place-items-center rounded-xl border border-dashed border-line bg-canvas p-4 text-center hover:bg-surface"
         >
           <span>
             <span className="mx-auto grid size-12 place-items-center rounded-full bg-brand/10 text-xl text-brand" aria-hidden="true">

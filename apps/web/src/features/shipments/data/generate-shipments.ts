@@ -77,6 +77,17 @@ export function generateShipments(count = 10_000): Shipment[] {
       warehouse: warehouses[Math.floor(random() * warehouses.length)],
       delayHours,
       updatedAt: new Date(baseTime - Math.floor(random() * 7_200_000)).toISOString(),
+      assignee: null,
+      revision: 1,
+      events: [
+        {
+          id: `EVT-${index}-CREATED`,
+          kind: "created",
+          messageKey: "shipmentCreated",
+          timestamp: new Date(baseTime - 86_400_000 - index * 1000).toISOString(),
+          actorKey: "system",
+        },
+      ],
     };
   });
 }

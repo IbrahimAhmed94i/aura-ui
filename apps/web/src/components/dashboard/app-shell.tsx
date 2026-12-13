@@ -1,11 +1,17 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "../../i18n/navigation";
+import * as Dialog from "@radix-ui/react-dialog";
 import {
   ChartNoAxesCombined,
+  Menu,
   LayoutDashboard,
   PackageSearch,
   Settings2,
+  X,
   Warehouse,
 } from "lucide-react";
 import { LanguageSwitcher } from "./language-switcher";
@@ -32,6 +38,31 @@ export function AppShell({
 }: AppShellProps) {
   const t = useTranslations("navigation");
   const shell = useTranslations("shell");
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navigation = (
+    <nav aria-label={shell("workspace")} className="space-y-1">
+      {navigationKeys.map(([key, Icon]) => (
+        <Link
+          key={key}
+          href={key === "overview" ? "/" : `/${key}`}
+          aria-label={t(key)}
+          aria-current={activeSection === key ? "page" : undefined}
+          onClick={() => setMobileMenuOpen(false)}
+          className={`flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+            activeSection === key
+              ? "bg-brand/10 text-brand"
+              : "text-muted hover:bg-canvas hover:text-ink"
+          }`}
+        >
+          <span className="grid size-5 place-items-center" aria-hidden="true">
+            <Icon size={18} strokeWidth={1.8} />
+          </span>
+          <span>{t(key)}</span>
+        </Link>
+      ))}
+    </nav>
+  );
 
   return (
     <div className="flex min-h-screen">
@@ -41,7 +72,7 @@ export function AppShell({
       >
         {shell("skipToContent")}
       </a>
-      <aside className="flex w-64 shrink-0 flex-col border-e border-line bg-surface px-4 py-5 max-md:w-16 max-md:px-2">
+      <aside className="hidden w-64 shrink-0 flex-col border-e border-line bg-surface px-4 py-5 md:flex">
         <Link href="/" className="mb-8 flex items-center gap-3 px-2">
           <span className="grid size-9 place-items-center rounded-xl bg-brand text-sm font-bold text-canvas" aria-hidden="true">
             A
@@ -55,26 +86,7 @@ export function AppShell({
         <div className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-muted max-md:hidden">
           {shell("workspace")}
         </div>
-        <nav aria-label={shell("workspace")} className="space-y-1">
-          {navigationKeys.map(([key, Icon]) => (
-            <Link
-              key={key}
-              href={key === "overview" ? "/" : `/${key}`}
-              aria-label={t(key)}
-              aria-current={activeSection === key ? "page" : undefined}
-              className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                activeSection === key
-                  ? "bg-brand/10 text-brand"
-                  : "text-muted hover:bg-canvas hover:text-ink"
-              }`}
-            >
-              <span className="grid size-5 place-items-center" aria-hidden="true">
-                <Icon size={18} strokeWidth={1.8} />
-              </span>
-              <span className="max-md:hidden">{t(key)}</span>
-            </Link>
-          ))}
-        </nav>
+        {navigation}
 
         <div className="mt-auto rounded-xl border border-line bg-canvas p-3 max-md:hidden">
           <p className="text-xs font-semibold text-ink">{shell("networkHealth")}</p>
@@ -86,7 +98,38 @@ export function AppShell({
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="flex h-16 items-center justify-between gap-4 border-b border-line bg-surface px-6 max-sm:px-4">
+        <header className="flex min-h-16 items-center justify-between gap-4 border-b border-line bg-surface px-6 max-sm:px-4">
+          <Dialog.Root open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            <Dialog.Trigger asChild>
+              <button
+                type="button"
+                aria-label={shell("openNavigation")}
+                className="grid size-11 shrink-0 place-items-center rounded-lg border border-line text-ink focus-visible:outline md:hidden"
+              >
+                <Menu size={20} aria-hidden="true" />
+              </button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-40 bg-black/50 md:hidden" />
+              <Dialog.Content className="fixed inset-y-0 start-0 z-50 w-[min(20rem,85vw)] overflow-y-auto border-e border-line bg-surface p-5 shadow-xl md:hidden">
+                <div className="mb-6 flex items-center justify-between">
+                  <Dialog.Title className="font-semibold text-ink">
+                    {shell("workspace")}
+                  </Dialog.Title>
+                  <Dialog.Close asChild>
+                    <button
+                      type="button"
+                      aria-label={shell("closeNavigation")}
+                      className="grid size-11 place-items-center rounded-lg border border-line text-ink"
+                    >
+                      <X size={18} aria-hidden="true" />
+                    </button>
+                  </Dialog.Close>
+                </div>
+                {navigation}
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
           <label className="relative w-full max-w-md">
             <span className="sr-only">{shell("search")}</span>
             <span className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden="true">

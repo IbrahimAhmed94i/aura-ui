@@ -19,6 +19,7 @@ interface ShipmentGridProps {
   shipments: Shipment[];
   selectedId?: string | null;
   onSelect?: (shipment: Shipment) => void;
+  emptyLabel: string;
 }
 
 const statusTones: Record<ShipmentStatus, "success" | "warning" | "danger" | "neutral"> = {
@@ -29,7 +30,7 @@ const statusTones: Record<ShipmentStatus, "success" | "warning" | "danger" | "ne
   delivered: "success",
 };
 
-export function ShipmentGrid({ shipments, selectedId, onSelect }: ShipmentGridProps) {
+export function ShipmentGrid({ shipments, selectedId, onSelect, emptyLabel }: ShipmentGridProps) {
   const locale = useLocale();
   const t = useTranslations("grid");
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -248,7 +249,13 @@ export function ShipmentGrid({ shipments, selectedId, onSelect }: ShipmentGridPr
             ))}
           </thead>
           <tbody className="relative" style={{ height: rowVirtualizer.getTotalSize() }}>
-            {rowVirtualizer.getVirtualItems().map((virtualRow) => {
+            {rows.length === 0 ? (
+              <tr>
+                <td colSpan={columns.length} className="p-8 text-center text-sm text-muted">
+                  {emptyLabel}
+                </td>
+              </tr>
+            ) : rowVirtualizer.getVirtualItems().map((virtualRow) => {
               const row = rows[virtualRow.index];
               return (
                 <tr

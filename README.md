@@ -43,17 +43,26 @@ CSS custom properties provide the shared semantic colors and theme values. `next
 
 ```mermaid
 flowchart LR
-  G[Seeded shipment generator: 10,000 rows] --> S[Search and status filters]
+  API[Next.js shipment Route Handler] --> Q[TanStack Query cache]
+  G[Seeded shipment generator: 10,000 rows] --> API
+  Q --> S[Search and status filters]
   S --> T[TanStack Table: sort and row model]
   T --> V[TanStack Virtual: viewport + overscan]
   V --> R[Accessible semantic shipment table]
-  G --> M[Leaflet route visualization]
+  API --> SSE[Server-sent events]
+  SSE --> Q
+  Q --> M[Leaflet route visualization + marker clusters]
   M <--> P[Selected shipment state]
   P <--> R
   M --> A[Keyboard-accessible route-list alternative]
+  P --> D[Shipment detail drawer + event history]
+  D --> U[Optimistic patch and revision check]
+  U --> API
 ```
 
-Mock shipments are generated deterministically with a local seeded PRNG. This keeps IDs, routes, statuses, and ETAs stable across runs and avoids network setup. The grid filters and sorts the client-side dataset and virtualizes visible rows. Leaflet is dynamically imported, displays selected logistics routes, and synchronizes selection with the table. The route-list alternative provides keyboard-operable controls and bilingual status labels.
+The Next.js Route Handler exposes the deterministic 10,000-record shipment set. TanStack Query fetches and caches it; TanStack Table filters and sorts it, and TanStack Virtual renders only visible rows. Shipment edits validate status transitions and revisions, update the cache optimistically, and restore the previous snapshot on failure. A detail drawer shows shipment fields and an event history. The SSE endpoint simulates carrier status updates and pushes cache changes and screen-reader announcements. Leaflet is dynamically imported, clusters shipment markers, supports hub filters and keyboard zoom controls, and has a synchronized textual route alternative.
+
+**Demo backend limitation:** the API store lives in Node.js process memory. It is suitable for a single-instance demonstration only; data and event history can reset on restart and do not synchronize across serverless instances or regions. The role selector is a UI-only demonstration, not authentication or authorization. A real deployment must replace these pieces with a durable shared database, authenticated identity, server-enforced permissions, and a production event broker.
 
 ### Locale and application shell
 
@@ -71,7 +80,13 @@ flowchart TD
 
 ### CI and delivery
 
-GitHub Actions installs from the frozen pnpm lockfile, then runs lint, type-checking, unit tests, Playwright browser tests, production builds, and Lighthouse CI. Vercel can deploy `apps/web` as a Next.js application from the monorepo; Storybook can be hosted as a separate static project with `pnpm build-storybook` and `packages/ui/storybook-static` as its output directory.
+GitHub Actions installs from the frozen pnpm lockfile, then runs lint, type-checking, unit/integration tests, desktop/mobile Playwright browser tests, production builds, and Lighthouse CI. CI sets the mock failure rate to zero for deterministic runs; the application defaults to a 10% mock API failure rate. Vercel can deploy `apps/web` as a Next.js application from the monorepo; Storybook can be hosted as a separate static project with `pnpm build-storybook` and `packages/ui/storybook-static` as its output directory.
+
+### Runtime configuration and security
+
+Copy `apps/web/.env.example` to `.env.local` for local work. `NEXT_PUBLIC_APP_URL` is required in production and is used for canonical, Open Graph, sitemap, and robots URLs. `MOCK_API_FAILURE_RATE` accepts `0`–`1` (default `0.1`); `SHIPMENT_STREAM_INTERVAL_MS` accepts `5000`–`300000` (default `15000`). `NEXT_PUBLIC_TILE_URL` may configure a custom Leaflet tile template. Only public, non-secret values belong in `NEXT_PUBLIC_*`.
+
+The Next.js config applies a Content Security Policy, HSTS, `X-Content-Type-Options`, frame denial, Referrer Policy, Permissions Policy, COOP, and CORP. The current CSP permits inline scripts/styles for the existing Next.js/Leaflet setup and is not a nonce-based strict CSP. Review tile origins, analytics, HSTS scope, and CSP reporting/nonce strategy against the target deployment before launch. Open Graph/Twitter metadata, localized canonical links, `sitemap.xml`, and `robots.txt` are provided.
 
 ## Accessibility
 
@@ -117,24 +132,28 @@ pnpm --filter @aura/web exec playwright install --with-deps chromium
 
 ## Test and validation record
 
-The test and build results are recorded after the final verification run:
+Latest full verification for this implementation:
 
 | Check | Command | Result |
 |---|---|---|
-| Frozen install | `pnpm install --frozen-lockfile` | Passed |
+| Frozen install | `pnpm install --frozen-lockfile` | Passed — lockfile verified |
 | ESLint | `pnpm lint` | Passed |
 | TypeScript | `pnpm typecheck` | Passed |
-| Unit tests | `pnpm test` | Passed — 2 tests |
-| Playwright + axe | `pnpm test:e2e` | Passed — 22 tests across desktop Chromium and mobile Chromium |
-| Production monorepo build | `pnpm build` | Passed — Next.js and Storybook |
+| Unit/integration tests | `pnpm test` | Passed — 44 tests |
+| Playwright + axe | `pnpm test:e2e` | Passed — 36 tests across desktop Chromium and mobile Chromium |
+| Production monorepo build | `NEXT_PUBLIC_APP_URL=https://aura.example MOCK_API_FAILURE_RATE=0 SHIPMENT_STREAM_INTERVAL_MS=300000 pnpm build` | Passed — Next.js and Storybook |
 | Bundle analysis | `pnpm --filter @aura/web analyze` | Passed — client, Node, and Edge reports generated |
 | Lighthouse CI (production routes) | `CHROME_PATH=<Playwright Chromium> pnpm --filter @aura/web exec lhci autorun --config=../../lighthouserc.json` | Passed |
 
-Latest Lighthouse sample: English performance **0.76**, Arabic performance **0.81**; accessibility **1.00** for both locales; best practices **0.96** and SEO **1.00** for both. Lighthouse is environment-sensitive, so treat these as a recorded local baseline rather than a universal guarantee.
+Latest Lighthouse sample: English performance **0.84**, Arabic performance **0.78**; accessibility **1.00** for both locales; best practices **0.96** and SEO **0.92** for both. Lighthouse is environment-sensitive, so treat these as a recorded local baseline rather than a universal guarantee. The production dashboard's initial route bundle is approximately **219 kB** (including shared JavaScript); profile on representative devices before setting stricter performance budgets.
 
-## Known limitations
+## Known limitations and deployment readiness
 
 - Axe checks cannot establish WCAG conformance; manual assistive-technology testing and review are still outstanding.
-- OpenStreetMap tile availability and external tile network performance depend on the viewer's connection. The route-list alternative remains available without interpreting the map.
-- Shipment data, KPI values, and route statuses are illustrative mock data, not a live logistics feed.
-- The Vercel deployment is configuration-ready but requires a Vercel project/account and deployment credentials.
+- The process-local mock API is not durable or shared across serverless instances. The 10% failure rate and SSE updates are simulation only, not a live logistics integration.
+- The role selector is not access control; authentication, server-enforced RBAC, audit retention, and operational data governance are not implemented.
+- Shipment data and event history are illustrative and can reset on restart. Do not send real customer or shipment data to this demo.
+- OpenStreetMap/Carto tile availability, terms, and network performance depend on external providers. The route-list alternative remains available without interpreting the map.
+- CSP currently allows inline scripts/styles and requires security review before a strict production policy can be claimed. Confirm custom tile origins and HSTS domain policy for the deployment.
+- Deployment still requires a Vercel project/account, the correct `NEXT_PUBLIC_APP_URL`, and a durable API/data/event service for real operations.
+- This project is not WCAG 2.1 AA certified. Full manual keyboard, screen-reader, zoom/reflow, map, and expert conformance testing remains pending.

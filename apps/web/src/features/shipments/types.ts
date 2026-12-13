@@ -21,4 +21,30 @@ export interface Shipment {
   warehouse: string;
   delayHours: number;
   updatedAt: string;
+  assignee: string | null;
+  revision: number;
+  events: ShipmentEvent[];
+}
+
+export interface ShipmentEvent {
+  id: string;
+  kind: "created" | "status" | "eta" | "assigned" | "live";
+  messageKey: "shipmentCreated" | "statusChanged" | "etaChanged" | "assigneeChanged" | "liveUpdate";
+  timestamp: string;
+  actorKey: "system" | "currentOperator" | "carrierFeed";
+}
+
+export interface ShipmentUpdate {
+  status?: ShipmentStatus;
+  eta?: string;
+  assignee?: string | null;
+  expectedRevision: number;
+}
+
+export interface ShipmentLiveEvent {
+  shipmentId: string;
+  status: ShipmentStatus;
+  progress: number;
+  updatedAt: string;
+  eventId: string;
 }

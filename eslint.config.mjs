@@ -11,6 +11,8 @@ export default tseslint.config(
       "**/storybook-static/**",
       "**/dist/**",
       "**/next-env.d.ts",
+      "**/playwright-report/**",
+      "**/test-results/**",
     ],
   },
   js.configs.recommended,
