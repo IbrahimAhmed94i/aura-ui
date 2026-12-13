@@ -53,5 +53,6 @@
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
     "vitest": "^5.1.2"
-  }
+  },
+  "author": "Ibrahim Ahmed Ibrahim Eissa"
 }
