@@ -4,6 +4,8 @@
 
 **[Live demo](https://aura-ui-jet.vercel.app/en)** · **[العربية](https://aura-ui-jet.vercel.app/ar)** · **[Storybook](https://aura-ui-storybook.vercel.app)**
 
+https://github.com/user-attachments/assets/3c873730-12f4-4ed0-b7a7-f231a9005213
+
 Aura UI is a React design system with a demo logistics operations dashboard, built as a pnpm/Turborepo monorepo with a Next.js application and a reusable component package. All shipment data is simulated.
 
 ## Highlights
