@@ -90,17 +90,19 @@ test("Exception dialog opens and closes", async ({ page }) => {
 
 test("English control tower has no automatically detectable WCAG A or AA violations", async ({ page }) => {
   await page.goto("/en");
+  await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
   const accessibility = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .disableRules(["color-contrast"]).analyze();
+    .analyze();
   expect(accessibility.violations).toEqual([]);
 });
 
 test("Arabic control tower has no automatically detectable WCAG A or AA violations", async ({ page }) => {
   await page.goto("/ar");
+  await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
   const accessibility = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .disableRules(["color-contrast"]).analyze();
+    .analyze();
   expect(accessibility.violations).toEqual([]);
 });
 
@@ -110,9 +112,10 @@ test("Dark theme has no automatically detectable WCAG A or AA violations", async
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByText("Active shipments", { exact: true }))
     .toHaveCSS("color", "rgb(154, 168, 191)");
+  await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
   const accessibility = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
-    .disableRules(["color-contrast"]).analyze();
+    .analyze();
   expect(accessibility.violations).toEqual([]);
 });
 
