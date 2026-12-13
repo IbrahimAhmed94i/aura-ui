@@ -2,7 +2,35 @@
 
 # Aura UI — Logistics Control Tower
 
-Aura UI is an enterprise-style React design system and logistics operations dashboard. It is organized as a pnpm/Turborepo monorepo with a Next.js application and a reusable component package.
+**[Live demo](https://aura-ui-jet.vercel.app/en)** · **[العربية](https://aura-ui-jet.vercel.app/ar)** · **[Storybook](https://aura-ui-storybook.vercel.app)**
+
+Aura UI is a React design system with a demo logistics operations dashboard, built as a pnpm/Turborepo monorepo with a Next.js application and a reusable component package. All shipment data is simulated.
+
+## Highlights
+
+- **10,000 shipments** in a sortable, filterable, virtualized table.
+- **Arabic and English** with full RTL/LTR layouts, plus light and dark themes.
+- **Simulated live updates** over Server-Sent Events.
+- **Optimistic editing** with revision checks and rollback on failure.
+- **Interactive map** on OpenStreetMap with marker clustering and a text route list.
+- **Automated quality checks:** Vitest, Playwright on desktop and mobile, axe accessibility scans, and GitHub Actions CI.
+
+## Pages
+
+| Page | What it shows |
+| --- | --- |
+| Overview | KPI cards, network map, exception queue, shipment table |
+| Shipments | Search, status filters, and a shipment detail drawer |
+| Warehouses | Shipment count per warehouse |
+| Analytics | Shipment count per status |
+| Settings | Language and theme switches |
+
+## Problems solved along the way
+
+- Low footer contrast in dark mode, found by axe and fixed instead of disabling the rule.
+- Server error on section pages: `useTranslations` inside an async component, replaced with `getTranslations`.
+- Map tiles started requiring an API key, so the map moved to OpenStreetMap.
+- `React is not defined` in Storybook, fixed with the automatic JSX runtime.
 
 ## Architecture
 
@@ -62,7 +90,7 @@ flowchart LR
   U --> API
 ```
 
-The Next.js Route Handler exposes the deterministic 10,000-record shipment set. TanStack Query fetches and caches it; TanStack Table filters and sorts it, and TanStack Virtual renders only visible rows. Shipment edits validate status transitions and revisions, update the cache optimistically, and restore the previous snapshot on failure. A detail drawer shows shipment fields and an event history. The SSE endpoint simulates carrier status updates and pushes cache changes and screen-reader announcements. Leaflet is dynamically imported, clusters shipment markers, supports hub filters and keyboard zoom controls, and has a synchronized textual route alternative.
+The Next.js Route Handler exposes the deterministic 10,000-record shipment set. TanStack Query fetches and caches it; TanStack Table filters and sorts it, and TanStack Virtual renders only visible rows. Shipment edits validate status transitions and revisions, update the cache optimistically, and restore the previous snapshot on failure. A detail drawer shows shipment fields and an event history. The SSE endpoint simulates carrier status updates and pushes cache changes and screen-reader announcements. Leaflet is dynamically imported, clusters shipment markers, offers a hub marker filter and keyboard zoom controls, and has a synchronized textual route alternative.
 
 **Demo backend limitation:** the API store lives in Node.js process memory. It is suitable for a single-instance demonstration only; data and event history can reset on restart and do not synchronize across serverless instances or regions. The role selector is a UI-only demonstration, not authentication or authorization. A real deployment must replace these pieces with a durable shared database, authenticated identity, server-enforced permissions, and a production event broker.
 
@@ -134,7 +162,7 @@ pnpm --filter @aura/web exec playwright install --with-deps chromium
 
 ## Test and validation record
 
-Latest full verification for this implementation:
+Recorded during initial development. The CI badge at the top shows the current status of `main`.
 
 | Check | Command | Result |
 |---|---|---|
@@ -155,7 +183,17 @@ Latest Lighthouse sample: English performance **0.84**, Arabic performance **0.7
 - The process-local mock API is not durable or shared across serverless instances. The 10% failure rate and SSE updates are simulation only, not a live logistics integration.
 - The role selector is not access control; authentication, server-enforced RBAC, audit retention, and operational data governance are not implemented.
 - Shipment data and event history are illustrative and can reset on restart. Do not send real customer or shipment data to this demo.
-- OpenStreetMap/Carto tile availability, terms, and network performance depend on external providers. The route-list alternative remains available without interpreting the map.
+- OpenStreetMap tile availability, terms, and network performance depend on external providers. The route-list alternative remains available without interpreting the map.
 - CSP currently allows inline scripts/styles and requires security review before a strict production policy can be claimed. Confirm custom tile origins and HSTS domain policy for the deployment.
-- Deployment still requires a Vercel project/account, the correct `NEXT_PUBLIC_APP_URL`, and a durable API/data/event service for real operations.
+- The demo is deployed on Vercel. Real operations would still require a durable API, data, and event service.
+- The header search box is visual only; search works inside the shipment table.
+- The hub filter hides hub markers only; it does not filter routes or shipments.
 - This project is not WCAG 2.1 AA certified. Full manual keyboard, screen-reader, zoom/reflow, map, and expert conformance testing remains pending.
+
+## Author
+
+**Ibrahim Ahmed Ibrahim Eissa** · [GitHub](https://github.com/IbrahimAhmed94i)
+
+## License
+
+[MIT](LICENSE)
