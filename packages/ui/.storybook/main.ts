@@ -17,6 +17,7 @@ const config: StorybookConfig = {
   },
   viteFinal: async (config) =>
     mergeConfig(config, {
+      esbuild: { jsx: "automatic" },
       build: {
         // Storybook docs, axe, and React are separate vendor bundles.
         chunkSizeWarningLimit: 1000,

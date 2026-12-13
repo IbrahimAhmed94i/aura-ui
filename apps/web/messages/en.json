@@ -54,7 +54,7 @@
     "exceptionQueue": "Exception queue",
     "exceptionDescription": "Review delayed shipments and customs holds.",
     "close": "Close",
-    "activeNetworkCount": "{count} shipments across the network",
+    "activeNetworkCount": "{count} routes across the network",
     "fromLastPeriod": "{value} from last period"
   },
   "grid": {

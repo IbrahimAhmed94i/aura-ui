@@ -11,7 +11,7 @@ const customTileOrigin = process.env.NEXT_PUBLIC_TILE_URL
   : null;
 const mapOrigins = [
   "https://*.tile.openstreetmap.org",
-  "https://*.basemaps.cartocdn.com",
+  "https://tile.openstreetmap.org",
   ...(customTileOrigin ? [customTileOrigin] : []),
 ].join(" ");
 const securityHeaders = [

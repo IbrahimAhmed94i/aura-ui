@@ -54,7 +54,7 @@
     "exceptionQueue": "قائمة الاستثناءات",
     "exceptionDescription": "راجع الشحنات المتأخرة والحجوزات الجمركية.",
     "close": "إغلاق",
-    "activeNetworkCount": "{count} شحنة عبر الشبكة",
+    "activeNetworkCount": "{count} مسار عبر الشبكة",
     "fromLastPeriod": "{value} مقارنة بالفترة السابقة"
   },
   "grid": {

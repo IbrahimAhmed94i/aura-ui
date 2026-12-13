@@ -3,12 +3,11 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.Default.css";
-import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
+import { AttributionControl, MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
 import { createPortal } from "react-dom";
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { useTheme } from "next-themes";
 import type { Shipment } from "../types";
 
 const hubs: Record<string, [number, number]> = {
@@ -60,7 +59,6 @@ export function LogisticsMap({ shipments, selectedId, selectedHub, onSelect }: L
   const locale = useLocale();
   const t = useTranslations("map");
   const statusLabel = useTranslations("grid");
-  const { resolvedTheme } = useTheme();
   const direction = locale === "ar" ? "rtl" : "ltr";
   const routes = useMemo(() => shipments.slice(0, 220), [shipments]);
   const selected = routes.find((shipment) => shipment.id === selectedId) ?? null;
@@ -86,6 +84,7 @@ export function LogisticsMap({ shipments, selectedId, selectedHub, onSelect }: L
           center={[24.7, 47.0]}
           zoom={5}
           zoomControl={false}
+          attributionControl={false}
           scrollWheelZoom={false}
           keyboard
           keyboardPanDelta={60}
@@ -93,14 +92,10 @@ export function LogisticsMap({ shipments, selectedId, selectedHub, onSelect }: L
         >
           <MapDirection direction={direction} />
           <MapControls />
+          <AttributionControl prefix={false} />
           <TileLayer
-            attribution="&copy; OpenStreetMap contributors"
-            url={
-              process.env.NEXT_PUBLIC_TILE_URL ??
-              (resolvedTheme === "dark"
-                ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-                : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png")
-            }
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url={process.env.NEXT_PUBLIC_TILE_URL || "https://tile.openstreetmap.org/{z}/{x}/{y}.png"}
           />
           <MarkerClusterGroup chunkedLoading keyboard>
             {routes.map((shipment) => {
